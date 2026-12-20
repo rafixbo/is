@@ -77,6 +77,7 @@ const objectTypeNames = [
 	'Array',
 	'Buffer',
 	'Blob',
+	'File',
 	'Object',
 	'RegExp',
 	'Date',
@@ -523,7 +524,9 @@ export function isBigUint64Array(value: unknown): value is BigUint64Array {
 }
 
 export function isBlob(value: unknown): value is Blob {
-	return getObjectType(value) === 'Blob';
+	const type = getObjectType(value);
+	// `File` extends `Blob`, so a `File` is a `Blob` too.
+	return type === 'Blob' || type === 'File';
 }
 
 export function isBoolean(value: unknown): value is boolean {
