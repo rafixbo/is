@@ -520,6 +520,16 @@ for (const type of keysOf(types)) {
 	});
 }
 
+test('is.blob supplemental', () => {
+	// `File` extends `Blob`
+	const file = new window.File(['🦄'], 'unicorn.txt');
+	assert.ok(is.blob(file));
+	assert.doesNotThrow(() => {
+		isAssert.blob(file);
+	});
+	assert.strictEqual(is(file), 'File');
+});
+
 test('is.positiveNumber', () => {
 	assert.ok(is.positiveNumber(6));
 	assert.ok(is.positiveNumber(1.4));
